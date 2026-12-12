@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jessa Mae Abug Portfolio</title>
+<meta name="claude:search" content="A light, purple-accented personal portfolio website for a CRM and digital marketing specialist. Sections run from a hero with a portrait, about with stat cards, services cards, case studies with context, problem, solution, results and tools, a skills and tools grid, experience and education, and a contact section. Similar to a CRM specialist portfolio template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: sticky nav, hero with portrait, then eyebrow + big heading sections in one 1080px column; light lavender page, violet accent. */
+:root{
+  --bg:#faf8ff;
+  --card:#ffffff;
+  --ink:#211739;
+  --muted:#625878;
+  --accent:#6d4bd8;
+  --accent-dark:#5636bd;
+  --tint:#efeafc;
+  --line:#e0d8f4;
+  --font:'Manrope','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.65}
+h1,h2,h3{font-weight:700;text-wrap:balance;line-height:1.15;letter-spacing:-.01em}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.h2{font-size:clamp(2rem,4.4vw,2.9rem);margin-bottom:40px}
+.sec{padding:96px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:rgba(250,248,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.logo{font-weight:800;font-size:1.7rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--accent);font-weight:800}
+.nav ul{list-style:none;padding:0;display:flex;gap:6px 26px;flex-wrap:wrap}
+.nav ul a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;transition:color .2s}
+.nav ul a:hover{color:var(--accent)}
+</style>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Jessa Mae <span>Abug</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:84px 0 64px;background:linear-gradient(180deg,#f4efff 0%,var(--bg) 100%),radial-gradient(ellipse 60% 70% at 85% 30%,rgba(124,92,230,.14),transparent 70%)}
+.hero-lines{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.hero-lines svg{width:100%;height:100%;display:block;fill:none}
+.hero-lines .waves{stroke:#b9a6f2;stroke-width:1.1;opacity:.38}
+.hero-lines .rings{stroke:#8f73e8;stroke-width:1.2;opacity:.3;stroke-dasharray:2 7}
+.hero .wrap{position:relative;z-index:1}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:.85rem;font-weight:600;padding:7px 16px;border-radius:999px;margin-bottom:26px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4rem);font-weight:800;margin-bottom:22px}
+.hero h1 .w{display:inline-block;transition:transform .28s ease,text-shadow .28s ease}
+.hero h1 .w:hover{transform:translateY(-5px) scale(1.04);text-shadow:0 10px 18px rgba(109,75,216,.28)}
+.btn{transition:background .2s,border-color .2s,transform .28s ease,box-shadow .28s ease}
+.btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 24px rgba(109,75,216,.28)}
+.btn:active{transform:translateY(-1px) scale(1.01)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:520px;margin-bottom:34px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:2px solid var(--accent);text-decoration:none;font-family:inherit;font-size:1rem;font-weight:700;padding:14px 28px;border-radius:12px;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--tint);border-color:var(--tint)}
+.pwrap{position:relative;justify-self:center;width:min(380px,100%)}
+.pwrap .hi{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none}
+.pwrap .hi text{font-family:'Caveat','Segoe Print','Comic Sans MS',cursive;font-weight:700;font-size:50px;fill:var(--accent);letter-spacing:.5px;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.pwrap::before{content:"";position:absolute;inset:-14px;border:1.5px solid #b9a6f2;border-radius:54% 46% 58% 42% / 46% 38% 62% 54%;transform:rotate(-6deg)}
+.pwrap::after{content:"";position:absolute;inset:-30px;border:1.5px dashed #cfc2f6;border-radius:42% 58% 46% 54% / 54% 62% 38% 46%;transform:rotate(5deg)}
+.portrait{position:relative;z-index:1;justify-self:center;width:min(380px,100%);aspect-ratio:1/1.3;background:#fff;border-radius:46% 54% 42% 58% / 38% 46% 54% 62%;overflow:hidden;box-shadow:0 24px 60px rgba(109,75,216,.18)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:40px}.pwrap{order:-1;width:min(300px,80%)}.portrait{width:100%}}
+</style>
+<section class="hero">
+  <div class="hero-lines" aria-hidden="true"><svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g class="waves"><path d="M0,60.0 L40,76.8 L80,91.8 L120,103.7 L160,111.4 L200,114.5 L240,113.4 L280,108.7 L320,101.8 L360,94.1 L400,87.1 L440,81.7 L480,78.6 L520,77.9 L560,79.1 L600,81.2 L640,83.0 L680,83.1 L720,80.5 L760,74.5 L800,65.1 L840,52.8 L880,38.5 L920,23.9 L960,10.5 L1000,0.0 L1040,-6.3 L1080,-7.8 L1120,-4.2 L1160,3.9 L1200,15.5 L1240,28.9 L1280,42.7 L1320,55.2 L1360,65.2 L1400,72.1 L1440,75.7 L1480,76.5 L1520,75.5"/><path d="M0,123.0 L40,137.2 L80,147.8 L120,154.0 L160,155.5 L200,152.7 L240,146.7 L280,138.6 L320,130.1 L360,122.4 L400,116.7 L440,113.4 L480,112.5 L520,113.4 L560,115.1 L600,116.3 L640,115.8 L680,112.5 L720,106.0 L760,96.1 L800,83.7 L840,69.8 L880,56.0 L920,43.8 L960,34.9 L1000,30.4 L1040,30.9 L1080,36.4 L1120,46.2 L1160,59.0 L1200,73.4 L1240,87.6 L1280,100.1 L1320,109.8 L1360,116.1 L1400,119.1 L1440,119.3 L1480,117.8 L1520,115.9"/><path d="M0,182.0 L40,191.2 L80,195.7 L120,195.5 L160,191.1 L200,183.7 L240,174.5 L280,165.2 L320,157.1 L360,151.0 L400,147.6 L440,146.6 L480,147.3 L520,148.7 L560,149.4 L600,148.3 L640,144.5 L680,137.5 L720,127.5 L760,115.1 L800,101.8 L840,88.9 L880,78.1 L920,70.9 L960,68.3 L1000,70.8 L1040,78.1 L1080,89.4 L1120,103.4 L1160,118.5 L1200,132.9 L1240,145.2 L1280,154.4 L1320,160.0 L1360,162.2 L1400,161.7 L1440,159.6 L1480,157.2 L1520,155.8"/><path d="M0,233.6 L40,236.4 L80,234.5 L120,228.5 L160,219.7 L200,209.5 L240,199.5 L280,191.0 L320,184.8 L360,181.3 L400,180.2 L440,180.8 L480,182.0 L520,182.4 L560,180.9 L600,176.6 L640,169.3 L680,159.2 L720,147.2 L760,134.5 L800,122.7 L840,113.5 L880,108.1 L920,107.4 L960,111.8 L1000,120.8 L1040,133.5 L1080,148.5 L1120,164.0 L1160,178.4 L1200,190.4 L1240,198.9 L1280,203.7 L1320,205.0 L1360,203.7 L1400,200.9 L1440,198.0 L1480,196.2 L1520,196.3"/><path d="M0,276.1 L40,272.3 L80,264.8 L120,254.7 L160,243.6 L200,233.0 L240,224.2 L280,218.0 L320,214.5 L360,213.5 L400,214.1 L440,215.1 L480,215.3 L520,213.5 L560,209.0 L600,201.5 L640,191.6 L680,180.0 L720,168.1 L760,157.6 L800,149.9 L840,146.3 L880,147.6 L920,153.8 L960,164.4 L1000,178.4 L1040,194.1 L1080,209.9 L1120,224.1 L1160,235.5 L1200,243.2 L1240,247.0 L1280,247.3 L1320,245.1 L1360,241.5 L1400,238.1 L1440,235.8 L1480,235.6 L1520,237.6"/><path d="M0,309.1 L40,300.1 L80,288.8 L120,276.9 L160,265.8 L200,256.9 L240,250.7 L280,247.5 L320,246.6 L360,247.3 L400,248.3 L440,248.3 L480,246.4 L520,241.7 L560,234.3 L600,224.5 L640,213.5 L680,202.7 L720,193.5 L760,187.5 L800,185.7 L840,188.8 L880,196.8 L920,208.9 L960,223.9 L1000,240.2 L1040,256.0 L1080,269.8 L1120,280.4 L1160,287.1 L1200,289.8 L1240,289.0 L1280,285.8 L1320,281.5 L1360,277.4 L1400,274.7 L1440,274.0 L1480,275.7 L1520,279.3"/><path d="M0,334.3 L40,322.0 L80,309.4 L120,298.1 L160,289.1 L200,283.2 L240,280.2 L280,279.7 L320,280.6 L360,281.6 L400,281.6 L440,279.6 L480,274.9 L520,267.6 L560,258.3 L600,248.0 L640,238.2 L680,230.5 L720,226.1 L760,226.2 L800,231.1 L840,240.7 L880,254.0 L920,269.9 L960,286.5 L1000,302.2 L1040,315.4 L1080,325.0 L1120,330.5 L1160,331.9 L1200,330.0 L1240,325.7 L1280,320.6 L1320,315.9 L1360,312.7 L1400,311.7 L1440,313.0 L1480,316.1 L1520,320.0"/><path d="M0,354.4 L40,341.3 L80,329.8 L120,321.1 L160,315.5 L200,312.9 L240,312.8 L280,314.0 L320,315.2 L360,315.3 L400,313.2 L440,308.6 L480,301.6 L520,292.8 L560,283.4 L600,274.8 L640,268.5 L680,265.8 L720,267.7 L760,274.3 L800,285.3 L840,299.8 L880,316.2 L920,332.9 L960,348.2 L1000,360.6 L1040,369.1 L1080,373.3 L1120,373.3 L1160,370.1 L1200,364.9 L1240,358.9 L1280,353.6 L1320,350.0 L1360,348.6 L1400,349.5 L1440,352.1 L1480,355.3 L1520,358.0"/><path d="M0,372.6 L40,361.2 L80,352.8 L120,347.7 L160,345.7 L200,346.1 L240,347.7 L280,349.2 L320,349.4 L360,347.5 L400,343.1 L440,336.4 L480,328.2 L520,319.7 L560,312.3 L600,307.5 L640,306.6 L680,310.1 L720,318.3 L760,330.6 L800,345.9 L840,362.8 L880,379.4 L920,394.1 L960,405.4 L1000,412.6 L1040,415.3 L1080,414.0 L1120,409.5 L1160,403.1 L1200,396.3 L1240,390.4 L1280,386.4 L1320,384.7 L1360,385.2 L1400,387.4 L1440,390.0 L1480,391.9 L1520,391.7"/><path d="M0,392.4 L40,384.5 L80,380.0 L120,378.7 L160,379.7 L200,381.8 L240,383.6 L280,384.1 L320,382.4 L360,378.2 L400,372.0 L440,364.5 L480,357.0 L520,350.9 L560,347.6 L600,348.2 L640,353.4 L680,363.0 L720,376.4 L760,392.4 L800,409.4 L840,425.6 L880,439.5 L920,449.6 L960,455.3 L1000,456.5 L1040,453.7 L1080,447.9 L1120,440.4 L1160,432.9 L1200,426.4 L1240,422.1 L1280,420.1 L1320,420.3 L1360,422.1 L1400,424.2 L1440,425.4 L1480,424.4 L1520,420.4"/><path d="M0,416.2 L40,412.6 L80,412.1 L120,413.8 L160,416.4 L200,418.6 L240,419.4 L280,418.0 L320,414.2 L360,408.5 L400,401.7 L440,395.2 L480,390.4 L520,388.6 L560,390.8 L600,397.4 L640,408.3 L680,422.6 L720,439.0 L760,455.9 L800,471.6 L840,484.3 L880,493.1 L920,497.2 L960,496.8 L1000,492.4 L1040,485.3 L1080,476.9 L1120,468.6 L1160,461.7 L1200,457.0 L1240,454.8 L1280,454.8 L1320,456.2 L1360,457.9 L1400,458.4 L1440,456.8 L1480,452.1 L1520,444.1"/><path d="M0,445.5 L40,445.9 L80,448.4 L120,451.6 L160,454.3 L200,455.4 L240,454.4 L280,451.0 L320,445.8 L360,439.8 L400,434.4 L440,430.8 L480,430.4 L520,434.1 L560,442.0 L600,454.0 L640,469.0 L680,485.6 L720,502.2 L760,517.0 L800,528.5 L840,535.7 L880,538.1 L920,536.0 L960,530.1 L1000,521.8 L1040,512.4 L1080,503.4 L1120,496.1 L1160,491.3 L1200,488.9 L1240,488.8 L1280,490.0 L1320,491.2 L1360,491.3 L1400,489.1 L1440,483.9 L1480,475.5 L1520,464.3"/><path d="M0,480.3 L40,483.6 L80,487.5 L120,490.7 L160,492.3 L200,491.5 L240,488.6 L280,484.0 L320,478.8 L360,474.4 L400,472.1 L440,473.0 L480,478.0 L520,487.1 L560,499.9 L600,515.4 L640,532.0 L680,548.0 L720,561.8 L760,571.9 L800,577.4 L840,578.1 L880,574.3 L920,566.9 L960,557.3 L1000,547.0 L1040,537.5 L1080,530.0 L1120,524.9 L1160,522.6 L1200,522.4 L1240,523.4 L1280,524.4 L1320,524.1 L1360,521.4 L1400,515.9 L1440,507.3 L1480,496.2 L1520,483.7"/><path d="M0,519.6 L40,524.2 L80,527.9 L120,529.9 L160,529.5 L200,527.0 L240,523.0 L280,518.6 L320,515.2 L360,514.1 L400,516.3 L440,522.4 L480,532.6 L520,546.0 L560,561.7 L600,578.1 L640,593.3 L680,605.9 L720,614.4 L760,618.1 L800,617.0 L840,611.4 L880,602.6 L920,591.9 L960,580.8 L1000,570.9 L1040,563.2 L1080,558.2 L1120,555.9 L1160,555.7 L1200,556.7 L1240,557.4 L1280,556.9 L1320,553.9 L1360,548.1 L1400,539.5 L1440,528.6 L1480,516.7 L1520,505.3"/><path d="M0,561.7 L40,566.0 L80,568.3 L120,568.3 L160,566.2 L200,562.8 L240,559.2 L280,556.8 L320,556.7 L360,560.0 L400,567.2 L440,578.2 L480,592.1 L520,607.8 L560,623.7 L600,637.9 L640,649.1 L680,655.9 L720,657.8 L760,654.7 L800,647.5 L840,637.3 L880,625.5 L920,613.9 L960,603.6 L1000,595.9 L1040,591.0 L1080,588.9 L1120,588.9 L1160,589.9 L1200,590.6 L1240,589.8 L1280,586.7 L1320,580.8 L1360,572.3 L1400,561.8 L1440,550.7 L1480,540.4 L1520,532.4"/><path d="M0,604.8 L40,607.5 L80,607.9 L120,606.2 L160,603.4 L200,600.5 L240,598.9 L280,599.9 L320,604.2 L360,612.3 L400,623.8 L440,638.0 L480,653.5 L520,668.7 L560,681.7 L600,691.3 L640,696.3 L680,696.3 L720,691.4 L760,682.6 L800,671.1 L840,658.4 L880,646.2 L920,635.9 L960,628.2 L1000,623.6 L1040,621.8 L1080,622.0 L1120,623.2 L1160,623.9 L1200,623.1 L1240,619.9 L1280,614.0 L1320,605.7 L1360,595.8 L1400,585.5 L1440,576.5 L1480,570.0 L1520,567.5"/></g><g class="rings"><circle cx="1090" cy="330" r="230"/><circle cx="1090" cy="330" r="290"/><circle cx="1090" cy="330" r="350"/><circle cx="1090" cy="330" r="410"/><circle cx="1090" cy="330" r="470"/></g></svg></div>
+  <div class="wrap">
+    <div>
+      <h1><span class="w">Campaigns</span> <span class="w">that</span> <span class="w">reach</span> <span class="w">the</span> <em><span class="w">right</span> <span class="w">customer,</span> <span class="w">right</span> <span class="w">on</span> <span class="w">time</span></em></h1>
+      <p><strong>CRM and digital marketing specialist</strong> managing campaigns end to end across email, SMS, Viber, in-app push, Meta, and web.</p>
+      <div class="btns">
+        <a class="btn" href="#portfolio">View some of my works <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#contact">Hire me</a>
+      </div>
+    </div>
+    <div class="pwrap"><svg class="hi" viewBox="0 0 380 494" aria-label="Hi, I'm Yessa!" role="img"><defs><path id="hiArc" d="M220 566 A226 339 0 0 0 446 227"/></defs><text><textPath href="#hiArc" startOffset="0" text-anchor="start"><tspan>H<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.00s" repeatCount="indefinite"/></tspan><tspan>i<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.09s" repeatCount="indefinite"/></tspan><tspan>,<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.18s" repeatCount="indefinite"/></tspan><tspan> <animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.27s" repeatCount="indefinite"/></tspan><tspan>I<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.36s" repeatCount="indefinite"/></tspan><tspan>&#8217;<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.45s" repeatCount="indefinite"/></tspan><tspan>m<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.54s" repeatCount="indefinite"/></tspan><tspan> <animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.63s" repeatCount="indefinite"/></tspan><tspan>Y<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.72s" repeatCount="indefinite"/></tspan><tspan>e<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.81s" repeatCount="indefinite"/></tspan><tspan>s<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.90s" repeatCount="indefinite"/></tspan><tspan>s<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="0.99s" repeatCount="indefinite"/></tspan><tspan>a<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="1.08s" repeatCount="indefinite"/></tspan><tspan>!<animate attributeName="dy" values="0;-9;0;0" keyTimes="0;.2;.4;1" dur="2.4s" begin="1.17s" repeatCount="indefinite"/></tspan></textPath></text></svg><div class="portrait"><img src="photo2.jpg" alt="Portrait of Jessa Mae Abug in a pink blazer, arms crossed" width="942" height="1335"></div></div>
+  </div>
+</section>
+
+<style>
+#about .wrap{text-align:center}
+#skills .wrap>.eyebrow,#skills .wrap>.h2{text-align:center}
+.about{max-width:880px;margin:0 auto}
+.about p{color:var(--muted);font-size:1.2rem;line-height:1.8;margin-bottom:22px}
+.hl{background:#d9ccfb;color:#2f1a7a;font-weight:700;padding:.08em .3em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.about p.hi{color:var(--accent);font-weight:700;margin-bottom:14px}
+.about p.hook{color:var(--ink);font-size:clamp(1.5rem,3vw,2rem);font-weight:800;line-height:1.25;margin-bottom:24px}
+.ln{display:inline-block;transition:transform .28s ease,color .28s ease,text-shadow .28s ease}
+.ln:hover{transform:translateY(-4px) scale(1.04);color:var(--accent-dark);text-shadow:0 8px 16px rgba(109,75,216,.25)}
+.hl{transition:background .28s ease,box-shadow .28s ease}
+.hl:hover{background:#cdbbfa;box-shadow:0 6px 14px rgba(109,75,216,.22)}
+.stats{display:grid;gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;display:flex;align-items:baseline;gap:16px}
+.stat b{font-size:2.1rem;font-weight:800;color:var(--accent);line-height:1;min-width:96px}
+.stat span{font-size:.92rem;color:var(--muted);line-height:1.35}
+</style>
+<section class="sec" id="about">
+  <div class="wrap">
+    <p class="eyebrow">Who I am</p>
+    <h2 class="h2">About me</h2>
+    <div class="about">
+      <div>
+        <p class="hook"><span class="ln">I turn customer data into campaigns</span><br><span class="ln">that land on time, on brand,</span><br><span class="ln">and on result.</span></p>
+        <p class="hi">Hi, you can call me Yessa.</p>
+        <p>I'm a Filipina <span class="hl">CRM and digital marketing professional</span> with 4+ years of experience working across banking and digital health, supporting large and mid-sized enterprises in both the Philippine and US markets. I run <span class="hl">multichannel campaigns end to end (email, SMS, in-app push, and Viber), from build and QA to send, campaign management, and reporting.</span></p>
+        <p>I pair hands-on technical skill (HTML, CSS, AMPscript, journey building) with strategic thinking. I optimize campaigns, structure data, and build automation that drives real engagement and business results, so customer communication stays scalable, efficient, and high-performing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards4{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.cards4 .svc{flex:0 1 calc((100% - 40px)/3)}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center;margin-bottom:6px}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc{align-items:center;text-align:center}
+.svc li{justify-content:center}
+#services .wrap>.eyebrow,#services .wrap>.h2{text-align:center}
+.svc h3{font-size:1.2rem;color:var(--accent)}
+.svc p{color:var(--muted);font-size:.95rem;line-height:1.55}
+.svc ul{list-style:none;padding:0;margin-top:auto;display:grid;gap:6px;font-size:.88rem;color:var(--muted)}
+.svc li{display:flex;gap:8px;align-items:center}
+.svc li::before{content:"✓";color:var(--accent);font-weight:800}
+@media (max-width:900px){.cards4 .svc{flex-basis:calc((100% - 20px)/2)}}
+@media (max-width:560px){.cards4 .svc{flex-basis:100%}}
+</style>
+<section class="sec" id="services">
+  <div class="wrap">
+    <p class="eyebrow">What I do</p>
+    <h2 class="h2">Services</h2>
+    <div class="cards4">
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <h3>CRM Marketing</h3>
+        <p>End-to-end email, SMS, push, and Viber campaigns, built and deployed in Salesforce Marketing Cloud and Infobip, and targeted to the right audience every time.</p>
+        <ul><li>Multi-channel deployments</li><li>Dynamic, personalized emails</li><li>A/B testing and segmentation</li></ul>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.1 7.6 3 12 3s8 1.1 8 2.5S16.4 8 12 8 4 6.9 4 5.5Z"/><path d="M4 5.5v6C4 12.9 7.6 14 12 14s8-1.1 8-2.5v-6"/><path d="M4 11.5v6C4 18.9 7.6 20 12 20s8-1.1 8-2.5v-6"/></svg></div>
+        <h3>Data Gathering &amp; Reporting</h3>
+        <p>Campaign data gathered and consolidated across channels, then turned into monthly reports on delivery rates, open rates, and costs, with insights stakeholders can act on.</p>
+        <ul><li>Data gathering and consolidation</li><li>Performance reports</li><li>Stakeholder presentations</li></ul>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg></div>
+        <h3>Campaign Management</h3>
+        <p>Campaigns planned and managed across Digital CRM, Meta, and website assets, from copywriting to visual review, with agencies, program owners, and launch dates kept in sync.</p>
+        <ul><li>Agency and stakeholder coordination</li><li>Calendars and trackers</li></ul>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01M10 6.5h.01"/><path d="M7 13h6M7 16h10"/></svg></div>
+        <h3>Landing Page Updates</h3>
+        <p>Campaign landing pages and website content kept current and accurate, so every email and SMS click lands on a page that matches the offer, with data captured from the page to feed campaign reporting.</p>
+        <ul><li>Content and offer updates</li><li>Link and CTA checks</li><li>Landing page data gathering</li></ul>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>QA &amp; Proofreading</h3>
+        <p>Every email, SMS, Viber, in-app push notification, and landing page is checked for content, links, personalization, and layout on desktop, Android, and iPhone before it goes out.</p>
+        <ul><li>Cross-device testing</li><li>Landing page checks</li><li>Digital and print proofing</li></ul>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 3 3v6.5"/></svg></div>
+        <h3>Marketing Automation</h3>
+        <p>Automated journeys and scheduled sends, kept running smoothly through proactive error monitoring and quick fixes.</p>
+        <ul><li>Journeys and automations</li><li>Error monitoring</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Stack</p>
+    <h2 class="h2">Skills &amp; tools</h2>
+    <ul class="tools">
+      <li class="tool"><img src="logos/salesforce-marketing-cloud.png" alt="Salesforce Marketing Cloud" width="105" height="60"></li>
+      <li class="tool"><img src="logos/infobip.png" alt="Infobip" width="58" height="60"></li>
+      <li class="tool"><img src="logos/litmus.png" alt="Litmus" width="147" height="54"></li>
+      <li class="tool"><img src="logos/jira.png" alt="Jira" width="143" height="56"></li>
+      <li class="tool"><img src="logos/confluence.png" alt="Confluence" width="210" height="26"></li>
+      <li class="tool"><img src="logos/slack.png" alt="Slack" width="178" height="45"></li>
+      <li class="tool"><img src="logos/google-workspace.png" alt="Google Workspace" width="127" height="60"></li>
+      <li class="tool"><img src="logos/microsoft-office.png" alt="Microsoft Office" width="210" height="30"></li>
+      <li class="tool"><img src="logos/figma.png" alt="Figma" width="170" height="47"></li>
+      <li class="tool"><img src="logos/canva.png" alt="Canva" width="60" height="60"></li>
+      <li class="tool"><img src="logos/capcut.png" alt="CapCut" width="205" height="39"></li>
+      <li class="tool"><img src="logos/claude.png" alt="Claude" width="193" height="41"></li>
+      <li class="tool"><img src="logos/kast.png" alt="Kast" width="81" height="60"></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.case{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:32px;margin-bottom:20px}
+.case .num{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:10px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:6px;padding:3px 10px;margin-bottom:14px}
+.case h3{font-size:1.55rem}
+.lbl{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.case .mid p{color:var(--muted);font-size:.96rem;line-height:1.6;margin-bottom:16px}
+.case .mid p:last-child{margin-bottom:0}
+.case .mid p.lbl{font-size:.72rem;line-height:1.4;margin:0 0 4px;color:var(--accent)}
+.res{display:grid;gap:10px;margin-bottom:20px}
+.res div{background:var(--tint);color:var(--accent-dark);border-radius:12px;padding:10px 14px;font-size:.92rem;font-weight:600;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:3px 10px;font-size:.8rem}
+.samples{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:24px}
+.samples-head{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+.samples-head .lbl{margin:0}
+.samples-head .btn{padding:10px 20px;font-size:.92rem}
+.samples-head .note{font-size:.85rem;color:var(--muted);margin:2px 0 0!important}
+.samples-head .note.cycle{font-style:italic;font-size:.68rem;line-height:1.4;color:var(--accent)}
+@media (min-width:900px){.samples-head .note.cycle{white-space:nowrap}}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.slot{font-family:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;cursor:pointer;color:var(--ink);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.slot:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(109,75,216,.16);border-color:var(--accent)}
+.slot .thumb{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:10px;background:var(--tint)}
+.slot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.slot .cap{display:block;padding:10px 4px 4px;font-size:.8rem;line-height:1.35;color:var(--muted)}
+.slot .cap i{display:block;font-size:.76rem;margin-top:2px}
+.slot .cap b{display:block;color:var(--accent);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:900px){.slots{grid-template-columns:repeat(3,1fr)}}
+.slots.few{grid-template-columns:repeat(2,minmax(0,230px))}
+.slots.few4{grid-template-columns:repeat(4,minmax(0,230px))}
+@media (max-width:900px){.slots.few4{grid-template-columns:repeat(2,minmax(0,230px))}}
+@media (max-width:560px){.slots,.slots.few,.slots.few4{grid-template-columns:repeat(2,1fr)}}
+dialog.view{margin:auto;border:none;border-radius:20px;padding:0;width:min(600px,94vw);max-height:92vh;box-shadow:0 30px 80px rgba(33,23,57,.4);color:var(--ink);background:var(--card)}
+dialog.view::backdrop{background:rgba(33,23,57,.6)}
+.view .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.view .bar b{font-size:.95rem}
+.view .bar button{font-family:inherit;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+.view .bar button:hover{background:var(--tint)}
+.view .scroll{overflow:auto;max-height:calc(92vh - 58px)}
+.view .scroll img{display:block;width:100%;height:auto}
+@media (max-width:960px){.case{grid-template-columns:1fr;gap:22px;padding:26px}}
+</style>
+<section class="sec" id="portfolio">
+  <div class="wrap">
+    <p class="eyebrow">Selected works</p>
+    <h2 class="h2">Case studies</h2>
+
+    <article class="case">
+      <div>
+        <p class="num">01 / 03</p>
+        <span class="tag">Banking / Dynamic content</span>
+        <h3>One Send, Many Offers: Dynamic Messaging for BPI's Shop Anywhere Credit Card Promo</h3>
+      </div>
+      <div class="mid">
+        <p class="lbl">Context</p>
+        <p>Bank of the Philippine Islands' recurring Q2 credit card promo, Shop Anywhere, needed a dynamic sendout for Visa and Mastercard clients, each with their own tiers and exclusive offers.</p>
+        <p class="lbl">Problem</p>
+        <p>Reward tiers, registration keywords, and bonus offers changed by card, so every client had to see only the version meant for them. In a single send, one wrong block would have put the wrong offer in front of a customer.</p>
+        <p class="lbl">Solution</p>
+        <p>Built dynamic content blocks in Salesforce Marketing Cloud for each client's tiers, offers, and personalized promo code, then ran test sendouts and full QA on every variation across email, SMS, and Viber before release.</p>
+      </div>
+      <div>
+        <p class="lbl">Results</p>
+        <div class="res"><div>Pulled off successfully, on schedule</div><div>Tiers, offers, and promo codes personalized per client in one sendout</div><div>Email, SMS, and Viber versions delivered</div></div>
+        <p class="lbl">Tools</p>
+        <div class="chips"><span>Salesforce Marketing Cloud</span><span>Infobip</span><span>Dynamic content</span><span>Audience segmentation</span><span>Personalization</span><span>QA</span><span>Email</span><span>SMS</span></div>
+      </div>
+      <div class="samples" id="samples">
+        <div class="samples-head">
+          <div><p class="lbl">Sample work</p><p class="note">Full test sends with dummy names and promo codes. Email addresses are blurred. Click one to view it in full.</p><p class="note cycle">The live promo page updates with every new cycle, so it may look different from the Q2 campaign shown here.</p></div>
+          <a class="btn" href="https://www.bpi.com.ph/personal/rewards-and-promotions/promos/mastercard-holiday-shop-anywhere" target="_blank" rel="noopener">View the live promo <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="slots">
+          <button class="slot" type="button" data-src="samples/email-visa.jpg" data-cap="Email · Visa cardholders"><span class="thumb"><img src="samples/email-visa-thumb.jpg" alt="Email sample for Visa cardholders" loading="lazy"></span><span class="cap"><b>Email</b>Visa cardholders</span></button>
+          <button class="slot" type="button" data-src="samples/email-mastercard-bills.jpg" data-cap="Email · Mastercard, bills payment"><span class="thumb"><img src="samples/email-mastercard-bills-thumb.jpg" alt="Email sample for Mastercard, bills payment" loading="lazy"></span><span class="cap"><b>Email</b>Mastercard, bills payment</span></button>
+          <button class="slot" type="button" data-src="samples/email-mastercard-online.jpg" data-cap="Email · Mastercard, online spend"><span class="thumb"><img src="samples/email-mastercard-online-thumb.jpg" alt="Email sample for Mastercard, online spend" loading="lazy"></span><span class="cap"><b>Email</b>Mastercard, online spend</span></button>
+          <button class="slot" type="button" data-src="samples/sms-mastercard.jpg" data-cap="SMS · Mastercard, utilities"><span class="thumb"><img src="samples/sms-mastercard-thumb.jpg" alt="SMS sample for Mastercard, utilities" loading="lazy"></span><span class="cap"><b>SMS</b>Mastercard, utilities</span></button>
+          <button class="slot" type="button" data-src="samples/viber-mastercard.jpg" data-cap="Viber · Mastercard"><span class="thumb"><img src="samples/viber-mastercard-thumb.jpg" alt="Viber sample for Mastercard" loading="lazy"></span><span class="cap"><b>Viber</b>Mastercard</span></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div>
+        <p class="num">02 / 03</p>
+        <span class="tag">Banking / A/B testing</span>
+        <h3>Coffee Break: A/B Testing BPI's Credit Card Application Campaign Emails</h3>
+      </div>
+      <div class="mid">
+        <p class="lbl">Context</p>
+        <p>BPI wanted more clients to start a credit card application through its award-winning, fully digital app form, which takes as fast as 3 minutes with no documents required.</p>
+        <p class="lbl">Problem</p>
+        <p>One product, several ways to pitch it: a coffee-break quick apply, exclusive access, or a greener paperless switch. Without testing, there was no telling which hook would earn the open.</p>
+        <p class="lbl">Solution</p>
+        <p>Ran A/B tests on subject lines across two email rounds, one around speed and exclusivity and one around going paperless. Built dynamic blocks for the CTA and the in-line images so every client saw the right button and visuals, then ran test sendouts and QA on every version.</p>
+      </div>
+      <div>
+        <p class="lbl">Results</p>
+        <div class="res"><div>Four subject-line hooks tested across two rounds</div><div>Dynamic CTA and in-line images per client</div><div>One consistent message: apply in as fast as 3 minutes, paperless, no documents</div></div>
+        <p class="lbl">Tools</p>
+        <div class="chips"><span>Salesforce Marketing Cloud</span><span>A/B testing</span><span>Dynamic content</span><span>Email QA</span></div>
+      </div>
+      <div class="samples">
+        <div class="samples-head">
+          <div><p class="lbl">Sample work</p><p class="note">Full test sends with dummy names. Email addresses and unfilled test fields are blurred. Within each round the body is the same; the subject line is what was tested. Click one to view it in full.</p></div>
+        </div>
+        <div class="slots few4">
+          <button class="slot" type="button" data-src="samples/ab-variant-a.jpg" data-cap="Round 1 · A · Subject: “TestJessa, you have exclusive access! 🏆”"><span class="thumb"><img src="samples/ab-variant-a-thumb.jpg" alt="Round 1 · A email sample" loading="lazy"></span><span class="cap"><b>Round 1 · A</b><i>Subject: “TestJessa, you have exclusive access! 🏆”</i></span></button>
+          <button class="slot" type="button" data-src="samples/ab-variant-b.jpg" data-cap="Round 1 · B · Subject: “Award-winning card application? You got it. 📲”"><span class="thumb"><img src="samples/ab-variant-b-thumb.jpg" alt="Round 1 · B email sample" loading="lazy"></span><span class="cap"><b>Round 1 · B</b><i>Subject: “Award-winning card application? You got it. 📲”</i></span></button>
+          <button class="slot" type="button" data-src="samples/paperless-a.jpg" data-cap="Round 2 · A · Subject: “Here’s a greener way to get your BPI Credit Card.”"><span class="thumb"><img src="samples/paperless-a-thumb.jpg" alt="Round 2 · A email sample" loading="lazy"></span><span class="cap"><b>Round 2 · A</b><i>Subject: “Here’s a greener way to get your BPI Credit Card.”</i></span></button>
+          <button class="slot" type="button" data-src="samples/paperless-b.jpg" data-cap="Round 2 · B · Subject: “Apply smarter. Go paperless with BPI.”"><span class="thumb"><img src="samples/paperless-b-thumb.jpg" alt="Round 2 · B email sample" loading="lazy"></span><span class="cap"><b>Round 2 · B</b><i>Subject: “Apply smarter. Go paperless with BPI.”</i></span></button>
+        </div>
+      </div>
+    </article>
+
+
+    <article class="case">
+      <div>
+        <p class="num">03 / 03</p>
+        <span class="tag">Email ops / QA</span>
+        <h3>Cross-Device QA for Email and SMS Campaigns</h3>
+      </div>
+      <div class="mid">
+        <p class="lbl">Context</p>
+        <p>Email, SMS, and in-app push notification campaigns in Salesforce Marketing Cloud needed to look and work the same for every customer.</p>
+        <p class="lbl">Problem</p>
+        <p>Content, link, personalization, and layout errors can slip through when campaigns are built quickly and viewed on many devices.</p>
+        <p class="lbl">Solution</p>
+        <p>Ran a QA pass on every campaign covering content, links, personalization, and layouts on desktop, Android, and iPhone, and proofread digital and print materials before release. Built a reusable QA checklist so every campaign is reviewed the same way, every time.</p>
+      </div>
+      <div>
+        <p class="lbl">Results</p>
+        <div class="res"><div>Errors caught before send</div><div>Reusable QA checklist adopted</div><div>Consistent brand look across devices</div></div>
+        <p class="lbl">Tools</p>
+        <div class="chips"><span>Salesforce Marketing Cloud</span><span>Litmus</span><span>AMPscript</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:36px 52px;list-style:none;padding:0;max-width:960px;margin:0 auto}
+.tool{display:flex;align-items:center;justify-content:center}
+.tool img{display:block;max-width:100%;height:auto;transition:transform .28s ease,filter .28s ease}
+.tool:hover img{transform:translateY(-5px) scale(1.12);filter:drop-shadow(0 10px 14px rgba(109,75,216,.28))}
+.svc,.case{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.svc:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 14px 30px rgba(109,75,216,.18);border-color:#cbbcf2}
+.case:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 16px 36px rgba(109,75,216,.16);border-color:#cbbcf2}
+.sub{font-size:1.25rem;margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+#experience .wrap{text-align:center}
+.tl{list-style:none;padding:0;display:grid;gap:22px;border-left:2px solid var(--line);margin-left:6px;text-align:left}
+.tl li{padding-left:24px;position:relative}
+.tl li::before{content:"";position:absolute;left:-7px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl b{display:block;font-weight:700}
+.tl small{display:block;color:var(--accent);font-weight:600;font-size:.82rem}
+.tl span{color:var(--muted);font-size:.95rem}
+@media (max-width:820px){.two{grid-template-columns:1fr;gap:40px}}
+</style>
+<section class="sec" id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Background</p>
+    <h2 class="h2">Experiences &amp; Education</h2>
+    <div class="two">
+      <div>
+        <h3 class="sub">Experience</h3>
+        <ul class="tl">
+          <li><small>Jul 2026 – present</small><b>Marketing Operations Specialist</b><span>Infinit-O Philippines</span></li>
+          <li><small>Sep 2022 – Jun 2026</small><b>Senior Marketing Communication Support</b><span>Bank of the Philippine Islands</span></li>
+          <li><b>Creative Marketing Associate</b><span>Bank of the Philippine Islands</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Education</h3>
+        <ul class="tl">
+          <li><small>2022 · Magna Cum Laude</small><b>AB Communication, Major in Public Relations</b><span>De La Salle University–Dasmariñas</span></li>
+          <li><small>2018</small><b>Humanities and Social Sciences</b><span>Centro Escolar – Las Piñas</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:1fr;gap:20px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px}
+#contact .wrap{text-align:center}
+#contact .btns{justify-content:center}
+.cbox p{color:var(--muted);margin:0 auto 22px;max-width:560px}
+.side{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.row{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:inherit}
+#portfolio .wrap>.eyebrow,#portfolio .wrap>.h2{text-align:center}
+.row,.cbox{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.row:hover,.cbox:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 14px 30px rgba(109,75,216,.18);border-color:#cbbcf2}
+a.row:hover{border-color:var(--accent)}
+.row .ico{margin:0;flex:none}
+.row small{display:block;color:var(--muted);font-size:.8rem;line-height:1.3}
+.row b{font-size:.98rem;overflow-wrap:anywhere;line-height:1.3}
+.ok{display:inline-block;margin-left:10px;color:var(--accent);font-weight:600;font-size:.9rem}
+@media (max-width:820px){.side{grid-template-columns:1fr}}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+</style>
+<section class="sec" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 class="h2">Let's work together</h2>
+    <div class="cgrid">
+      <div class="cbox">
+        <p>Need campaigns that go out on time, on brand, and on result? I'm open to CRM marketing roles and projects. Let's talk.</p>
+        <div class="btns">
+          <a class="btn" href="https://www.linkedin.com/in/jessa-mae-abug-1b16541b3" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <button class="btn ghost" type="button" id="copy">Copy email</button>
+          <span class="ok" id="ok" role="status"></span>
+        </div>
+      </div>
+      <div class="side">
+        <div class="row"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>jessamaeabug1@gmail.com</b></span></div>
+        <a class="row" href="https://www.linkedin.com/in/jessa-mae-abug-1b16541b3" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span><span><small>LinkedIn</small><b>/in/jessa-mae-abug-1b16541b3</b></span></a>
+        <div class="row"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span><small>Phone · Bacoor City, Cavite</small><b>+63 962 882 0258</b></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap"><span>Jessa Mae Abug</span><span>© 2026 — All rights reserved.</span></div>
+</footer>
+
+<dialog class="view" id="view" aria-label="Sample work preview">
+  <div class="bar"><b id="viewcap"></b><button type="button" id="viewclose">Close</button></div>
+  <div class="scroll"><img id="viewimg" alt=""></div>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('view'),im=document.getElementById('viewimg'),cap=document.getElementById('viewcap');
+  document.querySelectorAll('.slot').forEach(function(b){
+    b.addEventListener('click',function(){
+      im.src=b.getAttribute('data-src');im.alt=b.getAttribute('data-cap');cap.textContent=b.getAttribute('data-cap');
+      try{d.showModal()}catch(e){d.setAttribute('open','')}
+      d.querySelector('.scroll').scrollTop=0;
+    });
+  });
+  document.getElementById('viewclose').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+})();
+(function(){
+  var b=document.getElementById('copy'),ok=document.getElementById('ok');
+  b.addEventListener('click',function(){
+    var done=function(m){ok.textContent=m;setTimeout(function(){ok.textContent=''},2500)};
+    try{navigator.clipboard.writeText('jessamaeabug1@gmail.com').then(function(){done('Email copied')},function(){done('Copy blocked. Email is shown on the right.')})}
+    catch(e){done('Copy blocked. Email is shown on the right.')}
+  });
+})();
+</script>
+<script>try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.hi animate').forEach(function(a){a.remove()})}}catch(e){}</script>
+</body>
+</html>
